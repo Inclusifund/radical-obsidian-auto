@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Obsidian Auto Detailing | Premium Car Care</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --obsidian: #0a0a0a;
+  --carbon: #1a1a1a;
+  --gunmetal: #2d3436;
+  --chrome: #c0c0c0;
+  --gold: #d4a853;
+  --red: #cc0000;
+  --white: #f5f5f5;
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; background: var(--obsidian); color: var(--white); overflow-x: hidden; }
+h1, h2, h3, h4 { font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: 0.04em; }
+
+/* Reveal System */
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── HERO ── */
+.hero { position: relative; overflow: hidden; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(160deg, var(--carbon) 0%, var(--obsidian) 60%, #111 100%); }
+.hero::before {
+  content: ''; position: absolute; top: 0; left: 0; width: 200%; height: 100%;
+  background: linear-gradient(135deg, var(--obsidian) 49.5%, transparent 50.5%);
+  z-index: 10;
+  transition: transform 1.6s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.hero.revealed::before { transform: translateX(-100%); }
+.hero-content { position: relative; z-index: 5; text-align: center; padding: 2rem; max-width: 800px; }
+.hero-content h1 { font-size: clamp(2.8rem, 7vw, 5.5rem); font-weight: 700; line-height: 1.05; margin-bottom: 1.2rem; }
+.hero-content h1 span { color: var(--gold); }
+.hero-content p { font-size: clamp(1rem, 2vw, 1.25rem); color: var(--chrome); max-width: 540px; margin: 0 auto 2.5rem; line-height: 1.6; }
+.btn-gold {
+  display: inline-block; padding: 1rem 2.8rem; background: var(--gold); color: var(--obsidian);
+  font-family: 'Oswald', sans-serif; font-size: 1.1rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.08em; border: none; cursor: pointer; text-decoration: none;
+  transition: transform 0.3s var(--spring), box-shadow 0.3s ease;
+  animation: btn-glow 3s ease-in-out infinite;
+}
+.btn-gold:hover { transform: scale(1.05); box-shadow: 0 0 30px rgba(212,168,83,0.4); }
+@keyframes btn-glow { 0%,100% { box-shadow: 0 0 10px rgba(212,168,83,0.2); } 50% { box-shadow: 0 0 25px rgba(212,168,83,0.5); } }
+.hero-particles { position: absolute; inset: 0; z-index: 2; }
+.particle { position: absolute; width: 2px; height: 2px; background: var(--gold); border-radius: 50%; animation: float 6s ease-in-out infinite; opacity: 0.4; }
+
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+@keyframes pulse { 0%,100% { opacity: 0.6; } 50% { opacity: 1; } }
+@keyframes scroll-left { from { transform: translateX(0); } to { transform: translateX(-33.333%); } }
+@keyframes gradient-shift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+/* ── SECTION UTILITIES ── */
+section { padding: 6rem 1.5rem; }
+.section-title { font-size: clamp(2rem, 4vw, 3rem); text-align: center; margin-bottom: 1rem; }
+.section-sub { text-align: center; color: var(--chrome); max-width: 600px; margin: 0 auto 3.5rem; line-height: 1.6; }
+.gold-line { width: 60px; height: 3px; background: var(--gold); margin: 1rem auto 1.5rem; }
+
+/* ── PACKAGES ── */
+.packages { background: var(--carbon); }
+.packages-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; max-width: 1100px; margin: 0 auto; align-items: end; }
+.package-card {
+  background: var(--obsidian); border: 1px solid var(--gunmetal); padding: 2.5rem 2rem; text-align: center;
+  transition: transform 0.4s var(--spring), box-shadow 0.4s ease;
+}
+.package-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+.package-card.featured {
+  border-color: var(--gold); transform: scale(1.06); position: relative;
+  box-shadow: 0 0 40px rgba(212,168,83,0.15);
+}
+.package-card.featured:hover { transform: scale(1.06) translateY(-8px); }
+.package-badge {
+  position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+  background: var(--gold); color: var(--obsidian); font-family: 'Oswald', sans-serif;
+  font-size: 0.75rem; font-weight: 600; padding: 0.35rem 1.2rem; text-transform: uppercase; letter-spacing: 0.1em;
+}
+.package-card h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+.package-price { font-family: 'Oswald', sans-serif; font-size: 2.8rem; font-weight: 700; color: var(--gold); margin: 1rem 0; }
+.package-desc { color: var(--chrome); font-size: 0.95rem; margin-bottom: 1.5rem; line-height: 1.5; }
+.package-features { list-style: none; text-align: left; margin-bottom: 2rem; }
+.package-features li { padding: 0.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 0.9rem; color: var(--chrome); }
+.package-features li::before { content: '+ '; color: var(--gold); font-weight: 600; }
+.btn-outline {
+  display: inline-block; padding: 0.8rem 2rem; border: 1px solid var(--chrome); color: var(--white);
+  font-family: 'Oswald', sans-serif; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.06em;
+  text-decoration: none; transition: all 0.3s ease; cursor: pointer; background: transparent;
+}
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ── STATS ── */
+.stats { background: var(--obsidian); }
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 2rem; max-width: 1000px; margin: 0 auto; text-align: center; }
+.stat-item:first-child .stat-number { font-size: 4.5rem; color: var(--gold); }
+.stat-number { font-family: 'Oswald', sans-serif; font-size: 2.5rem; font-weight: 700; }
+.stat-label { color: var(--chrome); font-size: 0.9rem; margin-top: 0.5rem; text-transform: uppercase; letter-spacing: 0.08em; }
+
+/* ── LOYALTY ── */
+.loyalty { background: var(--carbon); }
+.loyalty-card {
+  max-width: 700px; margin: 0 auto; background: var(--obsidian); border: 1px solid var(--gunmetal);
+  padding: 3rem; text-align: center;
+}
+.loyalty-card h3 { font-size: 1.8rem; color: var(--gold); margin-bottom: 1rem; }
+.loyalty-card p { color: var(--chrome); line-height: 1.6; margin-bottom: 1.5rem; }
+.progress-track { width: 100%; height: 8px; background: var(--gunmetal); border-radius: 4px; overflow: hidden; margin: 1.5rem 0; }
+.progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), #e8c36a); border-radius: 4px; transition: width 1.5s ease; }
+.points-display { font-family: 'Oswald', sans-serif; font-size: 2rem; color: var(--gold); }
+.loyalty-tiers { display: flex; justify-content: space-between; margin-top: 1rem; font-size: 0.8rem; color: var(--chrome); }
+
+/* ── BEFORE/AFTER ── */
+.before-after { background: var(--obsidian); }
+.ba-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; max-width: 1000px; margin: 0 auto; }
+.ba-card { overflow: hidden; }
+.ba-card h3 { font-size: 1.3rem; margin-bottom: 1rem; }
+.ba-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 1rem; }
+.ba-img {
+  aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center;
+  font-family: 'Oswald', sans-serif; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em;
+}
+.ba-before { background: linear-gradient(135deg, #2a1a1a, #1a1a1a); color: var(--red); border: 1px solid rgba(204,0,0,0.3); }
+.ba-after { background: linear-gradient(135deg, #1a2a1a, #1a1a1a); color: var(--gold); border: 1px solid rgba(212,168,83,0.3); }
+.ba-desc { color: var(--chrome); font-size: 0.9rem; line-height: 1.5; }
+
+/* ── MARQUEE ── */
+.marquee-section { background: var(--carbon); padding: 2rem 0; overflow: hidden; border-top: 1px solid var(--gunmetal); border-bottom: 1px solid var(--gunmetal); }
+.marquee-track { display: flex; width: max-content; animation: scroll-left 22.5s linear infinite; }
+.marquee-item {
+  white-space: nowrap; padding: 0 2.5rem; font-family: 'Oswald', sans-serif; font-size: 1.1rem;
+  text-transform: uppercase; letter-spacing: 0.12em; color: var(--chrome); animation: pulse 3s infinite;
+}
+.marquee-item span { color: var(--gold); margin-right: 2.5rem; }
+
+/* ── FINAL CTA ── */
+.final-cta {
+  background: linear-gradient(160deg, var(--carbon), var(--obsidian), var(--carbon));
+  background-size: 200% 200%; animation: gradient-shift 8s ease infinite;
+  text-align: center; padding: 8rem 2rem;
+}
+.final-cta h2 { font-size: clamp(2rem, 4.5vw, 3.2rem); margin-bottom: 0.5rem; }
+.final-cta p { color: var(--chrome); margin-bottom: 2.5rem; font-size: 1.1rem; }
+
+/* ── FOOTER ── */
+footer { background: var(--obsidian); border-top: 1px solid var(--gunmetal); padding: 3rem 2rem; text-align: center; }
+.footer-brand { font-family: 'Oswald', sans-serif; font-size: 1.4rem; font-weight: 600; letter-spacing: 0.1em; margin-bottom: 0.5rem; }
+.footer-brand span { color: var(--gold); }
+footer p { color: var(--gunmetal); font-size: 0.85rem; }
+.footer-links { display: flex; justify-content: center; gap: 2rem; margin: 1rem 0; }
+.footer-links a { color: var(--chrome); text-decoration: none; font-size: 0.85rem; transition: color 0.3s; }
+.footer-links a:hover { color: var(--gold); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .packages-grid { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
+  .package-card.featured { transform: scale(1); }
+  .package-card.featured:hover { transform: translateY(-8px); }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .ba-grid { grid-template-columns: 1fr; }
+  section { padding: 4rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-particles">
+    <div class="particle" style="top:15%;left:10%;animation-delay:0s"></div>
+    <div class="particle" style="top:25%;left:80%;animation-delay:1s"></div>
+    <div class="particle" style="top:60%;left:20%;animation-delay:2s"></div>
+    <div class="particle" style="top:70%;left:70%;animation-delay:0.5s"></div>
+    <div class="particle" style="top:40%;left:50%;animation-delay:1.5s"></div>
+    <div class="particle" style="top:85%;left:35%;animation-delay:3s"></div>
+    <div class="particle" style="top:10%;left:60%;animation-delay:2.5s"></div>
+    <div class="particle" style="top:50%;left:90%;animation-delay:0.8s"></div>
+  </div>
+  <div class="hero-content">
+    <h1>YOUR CAR DESERVES<br>AN <span>OBSESSION</span></h1>
+    <p>Premium detailing for vehicles that demand perfection. Every surface treated with the care it was engineered to receive.</p>
+    <a href="#packages" class="btn-gold">Book Your Detail</a>
+  </div>
+</section>
+
+<!-- PACKAGES — Default Effect: Signature Detail pre-selected -->
+<section class="packages">
+  <h2 class="section-title reveal">Detail Packages</h2>
+  <div class="gold-line reveal"></div>
+  <p class="section-sub reveal">Three tiers of obsessive care. Choose what your vehicle deserves.</p>
+  <div class="packages-grid" id="packages">
+    <div class="package-card reveal">
+      <h3>Essential Wash</h3>
+      <div class="package-price">$75</div>
+      <p class="package-desc">Clean and protected. The foundation of proper care.</p>
+      <ul class="package-features">
+        <li>Exterior hand wash</li>
+        <li>Wheel and tyre cleaning</li>
+        <li>Interior vacuum</li>
+        <li>Dashboard wipe-down</li>
+        <li>Window polish</li>
+      </ul>
+      <a href="#" class="btn-outline">Select</a>
+    </div>
+    <div class="package-card featured reveal">
+      <div class="package-badge">Our Recommendation</div>
+      <h3>Signature Detail</h3>
+      <div class="package-price">$195</div>
+      <p class="package-desc">The complete treatment. This is what we drive home in.</p>
+      <ul class="package-features">
+        <li>Everything in Essential</li>
+        <li>Clay bar decontamination</li>
+        <li>Single-stage machine polish</li>
+        <li>Ceramic sealant application</li>
+        <li>Interior deep clean</li>
+        <li>Leather conditioning</li>
+        <li>Engine bay dressing</li>
+      </ul>
+      <a href="#" class="btn-gold">Select</a>
+    </div>
+    <div class="package-card reveal">
+      <h3>Obsidian Treatment</h3>
+      <div class="package-price">$450</div>
+      <p class="package-desc">The ultimate. For those who accept nothing less than flawless.</p>
+      <ul class="package-features">
+        <li>Everything in Signature</li>
+        <li>3-stage paint correction</li>
+        <li>5-year ceramic coating</li>
+        <li>Paint depth readings</li>
+        <li>Interior ozone treatment</li>
+        <li>Wheel-off deep clean</li>
+        <li>Full photo documentation</li>
+      </ul>
+      <a href="#" class="btn-outline">Select</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS — Primacy Effect: lead with most impressive number -->
+<section class="stats">
+  <h2 class="section-title reveal">The Numbers Speak</h2>
+  <div class="gold-line reveal"></div>
+  <div class="stats-grid">
+    <div class="stat-item reveal">
+      <div class="stat-number" data-target="5000" data-suffix="+">0</div>
+      <div class="stat-label">Vehicles Detailed</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-number" data-target="4.9" data-decimal="true">0</div>
+      <div class="stat-label">Average Rating</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-number" data-target="12">0</div>
+      <div class="stat-label">Years in Business</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-number stat-zero">Zero</div>
+      <div class="stat-label">Shortcuts Taken</div>
+    </div>
+  </div>
+</section>
+
+<!-- LOYALTY — Sunk Cost + Endowment Effect -->
+<section class="loyalty">
+  <h2 class="section-title reveal">Obsidian Members Club</h2>
+  <div class="gold-line reveal"></div>
+  <p class="section-sub reveal">Your loyalty deserves more than a thank you. It deserves a reward.</p>
+  <div class="loyalty-card reveal">
+    <h3>Your Points Balance</h3>
+    <div class="points-display">0 Points</div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+    <div class="loyalty-tiers">
+      <span>0 pts</span>
+      <span>250 pts</span>
+      <span>500 pts = Free Interior Detail</span>
+    </div>
+    <p style="margin-top: 1.5rem;">Every $1 spent earns 1 point. Book your first Signature Detail and you will already be at 195 points, nearly 40% to your first free service. Once you start, every visit brings you closer.</p>
+    <a href="#" class="btn-gold" style="margin-top: 1.5rem;">Start Earning Today</a>
+  </div>
+</section>
+
+<!-- BEFORE / AFTER — Contrast Effect -->
+<section class="before-after">
+  <h2 class="section-title reveal">The Transformation</h2>
+  <div class="gold-line reveal"></div>
+  <p class="section-sub reveal">Seeing is believing. Every vehicle tells a before and after story.</p>
+  <div class="ba-grid">
+    <div class="ba-card reveal">
+      <h3>Paint Correction</h3>
+      <div class="ba-pair">
+        <div class="ba-img ba-before">Before</div>
+        <div class="ba-img ba-after">After</div>
+      </div>
+      <p class="ba-desc">Swirl marks, oxidation, and micro-scratches removed through a meticulous 3-stage machine polish. The result: a mirror finish that reflects the world the way the manufacturer intended.</p>
+    </div>
+    <div class="ba-card reveal">
+      <h3>Interior Restoration</h3>
+      <div class="ba-pair">
+        <div class="ba-img ba-before">Before</div>
+        <div class="ba-img ba-after">After</div>
+      </div>
+      <p class="ba-desc">Stained leather, ground-in dirt, and years of neglect reversed in a single session. Deep extraction, conditioning, and UV protection bring the cabin back to showroom standard.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE — Mere Exposure Effect -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <div class="marquee-item"><span>&#9670;</span> Paint Correction</div>
+    <div class="marquee-item"><span>&#9670;</span> Ceramic Coating</div>
+    <div class="marquee-item"><span>&#9670;</span> Interior Detail</div>
+    <div class="marquee-item"><span>&#9670;</span> Engine Bay</div>
+    <div class="marquee-item"><span>&#9670;</span> Wheel Restoration</div>
+    <div class="marquee-item"><span>&#9670;</span> PPF Installation</div>
+    <div class="marquee-item"><span>&#9670;</span> Paint Correction</div>
+    <div class="marquee-item"><span>&#9670;</span> Ceramic Coating</div>
+    <div class="marquee-item"><span>&#9670;</span> Interior Detail</div>
+    <div class="marquee-item"><span>&#9670;</span> Engine Bay</div>
+    <div class="marquee-item"><span>&#9670;</span> Wheel Restoration</div>
+    <div class="marquee-item"><span>&#9670;</span> PPF Installation</div>
+    <div class="marquee-item"><span>&#9670;</span> Paint Correction</div>
+    <div class="marquee-item"><span>&#9670;</span> Ceramic Coating</div>
+    <div class="marquee-item"><span>&#9670;</span> Interior Detail</div>
+    <div class="marquee-item"><span>&#9670;</span> Engine Bay</div>
+    <div class="marquee-item"><span>&#9670;</span> Wheel Restoration</div>
+    <div class="marquee-item"><span>&#9670;</span> PPF Installation</div>
+  </div>
+</div>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <h2 class="reveal">Perfection Isn't Optional.<br>It's The Standard.</h2>
+  <div class="gold-line reveal"></div>
+  <p class="reveal">Your vehicle was built to impress. Let us make sure it still does.</p>
+  <a href="#" class="btn-gold reveal">Book Your Detail</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">OBSIDIAN <span>AUTO</span></div>
+  <div class="footer-links">
+    <a href="#">Services</a>
+    <a href="#">Gallery</a>
+    <a href="#">Membership</a>
+    <a href="#">Contact</a>
+  </div>
+  <p>&copy; 2026 Obsidian Auto Detailing. All rights reserved.</p>
+</footer>
+
+<script>
+/* ── Diagonal Wipe Reveal ── */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.querySelector('.hero').classList.add('revealed');
+  }, 400);
+});
+
+/* ── Scroll Reveal with IntersectionObserver ── */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.transitionDelay = `${entry.target.dataset.delay || 0}s`;
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach((el, i) => {
+  el.dataset.delay = (i % 4) * 0.1;
+  observer.observe(el);
+});
+
+/* ── Counter Animation ── */
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const target = parseFloat(el.dataset.target);
+      const suffix = el.dataset.suffix || '';
+      const isDecimal = el.dataset.decimal === 'true';
+      if (!target && target !== 0) return;
+      let current = 0;
+      const duration = 2000;
+      const step = target / (duration / 16);
+      const counter = setInterval(() => {
+        current += step;
+        if (current >= target) {
+          current = target;
+          clearInterval(counter);
+        }
+        el.textContent = isDecimal ? current.toFixed(1) + '\u2605' : Math.floor(current).toLocaleString() + suffix;
+      }, 16);
+      counterObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.stat-number[data-target]').forEach(el => counterObserver.observe(el));
+
+/* ── Progress Bar Animation ── */
+const progressObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      setTimeout(() => {
+        entry.target.style.width = '0%';
+      }, 600);
+      progressObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.5 });
+const progressFill = document.getElementById('progress-fill');
+if (progressFill) progressObserver.observe(progressFill);
+
+/* ── Smooth Scroll for Anchor Links ── */
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+</body>
+</html>
